@@ -1,0 +1,225 @@
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\resumeSubheadingContinue}[2]{
+  \vspace{-1pt}
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    \textbf{\Huge \scshape Harry Yu} \\ \vspace{1pt}
+    \small Naperville, IL $|$ (210) 427-9014 $|$ \href{harry.2005.yu@gmail.com}{\underline{harry.2005.yu@gmail.com}} $|$ \href{https://github.com/HarryYu1}{\underline{https://github.com/HarryYu1}}
+
+\end{center}
+
+%----------SUMMARY--------------
+\section{Summary}
+
+U.S. Citizen and Computer Science student at Cornell University with experience in distributed systems and machine learning frameworks including PyTorch and TensorFlow. Seeking to work on scalable data pipelines and production-grade AI systems.
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Cornell University}{Ithaca, NY}
+      {B.A. Computer Science}{GPA: 4.048, Expected May 2027}
+      \resumeItemListStart
+        \resumeItem{\textbf{Relevant Coursework:} Data Structures \& Algorithms, Systems Programming (C \& Assembly), Machine Learning, Linear Algebra, Functional Programming (OCaml)}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Remote AI Intern}{Lemont, IL}
+      {Argonne National Laboratory - Data Science and Learning Division}{Aug 2025 - Dec 2025}
+      \resumeItemListStart
+        \resumeItem{Deployed a highly-available distributed LLM serving system to the Polaris and Sophia compute clusters, leveraging heartbeat tracking for failure tolerance and LMCache for prompt KV cache re-use, improving recovery latency}
+        \resumeItem{Developed an auto-scaler for disaggregated serving setups, preventing bottlenecks in inference}
+        \resumeItem{Engineered an L7 load balancer to prevent worker overload and to maximize SLO attainment, using metrics such as prompt length and workload to inform routing decisions}
+      \resumeItemListEnd
+      
+    \resumeSubheading
+      {AI Intern}{Lemont, IL}
+      {Argonne National Laboratory - Data Science and Learning Division}{May 2025 - Aug 2025}
+      \resumeItemListStart
+        \resumeItem{Created open/closed workload benchmarking suites in k6 and locust for multiple LLMs with tensor, pipeline, and data parallelism, collecting SLO (TTFT, TPOT, E2E Latency) attainment metrics using Prometheus}
+        \resumeItem{Visualized data using matplotlib, creating presentations and practicing effective technical communication}
+        \resumeItem{Automated LLM evaluation by designing Portable Batch System (PBS) job scripts and writing bash scripts to automate multi-node inference deployment over SSH using ray and pipeline parallelism }
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Controls Engineer}{Ithaca, NY}
+      {Cornell Autonomous Boat (AutoBoat)}{Nov 2024 - Present}
+      \resumeItemListStart
+        \resumeItem{Implemented several ROS2 Nodes integrating micro-controller serial data with artificial intelligence systems, working cross-functionally in a Continuous Integration environment and utilizing Agile methodologies}
+        \resumeItem{Utilized ROS tf2 library to apply both dynamic and static frame transforms to multiple sensor outputs}
+        \resumeItem{Integrated LiDAR and YOLOv8-based Computer Vision sensor fusion for obstacle detection and classification, implementing confidence scores and cross-sensor object matching to reduce the impact of noise}
+      \resumeItemListEnd
+
+    
+% -----------Multiple Positions Heading-----------
+%    \resumeSubSubheading
+%     {Software Engineer I}{Oct 2014 - Sep 2016}
+%     \resumeItemListStart
+%        \resumeItem{Apache Beam}
+%          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
+%     \resumeItemListEnd
+%    \resumeSubHeadingListEnd
+%-------------------------------------------
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+        \resumeProjectHeading
+                {\textbf{Concurrent Hash Table} $|$ \emph{C, RISC-V, pthreads}}{}
+              \resumeItemListStart
+                \resumeItem{Implemented a thread-safe hash table supporting concurrent insert, lookup, and delete operations}
+                \resumeItem{Designed a custom spinlock using RISC-V LR/SC instructions, ensuring correctness under concurrent access}
+                \resumeItem{Extended spinlock to implement barrier waiting and reader-writer lock for various concurrency scenarios}
+                \resumeItemListEnd
+        \resumeProjectHeading
+            {\textbf{Asphalt} $|$ \emph{Next.js, Flask, Google OR-Tools, OSRM}}{}
+          \resumeItemListStart
+            \resumeItem{Awarded Cornell Sustainability Project of the Year (2024-2025) }
+            \resumeItem{Built Flask-based REST API to format front-end data for Google OR-Tools route optimization}
+            \resumeItem{Integrated Next.js based front-end with Flask API to display optimized route data}
+            \resumeItem{Hosted a temporary OSRM server on an AWS EC2 instance to verify full integration}
+            \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+
+%
+%-----------PROGRAMMING SKILLS-----------
+%-----------TECHNICAL SKILLS & AWARDS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{
+        \item{
+            \textbf{Programming:} Python, C, RISC-V Assembly, JavaScript, SQL, Java, OCaml, C++, Bash \\
+            \textbf{ML/AI:} vLLM, TensorFlow (Keras), YOLOv8, Google OR-Tools, PyTorch, LMCache \\
+            \textbf{Cloud \& HPC:} PBS (Portable Batch System) scripting, Distributed Systems, RDMA, Ray, Prometheus, AWS \\
+            \textbf{Tools \& Frameworks:} Flask, FastAPI, Next.js, MySQL, Pandas, NumPy, Matplotlib, CartoDB, OSRM,  k6, Locust, React, Git, Linux, ROS/ROS2, ROS tf2, Docker, REST-APIs, HTML, CSS
+        }
+    }
+\end{itemize}
+
+
+%-------------------------------------------
+\end{document}
