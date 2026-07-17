@@ -1,4 +1,4 @@
-% Author : Jake Gutierrez
+% Author : Harry Yu
 % Based off of: https://github.com/sb2nov/resume
 % License : MIT
 %------------------------
@@ -118,23 +118,31 @@
 
 \begin{center}
     \textbf{\Huge \scshape Harry Yu} \\ \vspace{1pt}
-    \small Naperville, IL $|$ (210) 427-9014 $|$ \href{harry.2005.yu@gmail.com}{\underline{harry.2005.yu@gmail.com}} $|$ \href{https://github.com/HarryYu1}{\underline{https://github.com/HarryYu1}}
+    \small Naperville, IL $|$ (210) 427-9014 $|$ \href{harry.2005.yu@gmail.com}{\underline{harry.2005.yu@gmail.com}} $|$ \href{https://github.com/HarryYuCS}{\underline{https://github.com/HarryYuCS}}
 
 \end{center}
 
 %----------SUMMARY--------------
-\section{Summary}
+% \section{Summary}
 
-U.S. Citizen and Computer Science student at Cornell University with experience in distributed systems and machine learning frameworks including PyTorch and TensorFlow. Seeking to work on scalable data pipelines and production-grade AI systems.
+%U.S. Citizen and Computer Science student at Cornell University with experience in distributed LLM systems, performance benchmarking, and low-level systems programming. Seeking ML systems and performance optimization roles spanning inference runtime, compilers, and systems software.
 
 %-----------EDUCATION-----------
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
       {Cornell University}{Ithaca, NY}
-      {B.A. Computer Science}{GPA: 4.048, Expected May 2027}
+      {B.A. Computer Science}{GPA: 3.972, May 2028}
       \resumeItemListStart
-        \resumeItem{\textbf{Relevant Coursework:} Data Structures \& Algorithms, Systems Programming (C \& Assembly), Machine Learning, Linear Algebra, Functional Programming (OCaml)}
+        \resumeItem{\textbf{Relevant Coursework:}
+         Robot Learning,
+         Analysis of Algorithms, 
+         Data Structures \& Algorithms,
+         Systems Programming (C \& Assembly),
+         Machine Learning,
+         Linear Algebra,
+         Functional Programming (OCaml)
+         }
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -143,42 +151,29 @@ U.S. Citizen and Computer Science student at Cornell University with experience 
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Remote AI Intern}{Lemont, IL}
-      {Argonne National Laboratory - Data Science and Learning Division}{Aug 2025 - Dec 2025}
-      \resumeItemListStart
-        \resumeItem{Deployed a highly-available distributed LLM serving system to the Polaris and Sophia compute clusters, leveraging heartbeat tracking for failure tolerance and LMCache for prompt KV cache re-use, improving recovery latency}
-        \resumeItem{Developed an auto-scaler for disaggregated serving setups, preventing bottlenecks in inference}
-        \resumeItem{Engineered an L7 load balancer to prevent worker overload and to maximize SLO attainment, using metrics such as prompt length and workload to inform routing decisions}
-      \resumeItemListEnd
-      
+      {NVIDIA}{Santa Clara, CA}
+      {Performance Engineering Intern, HPC and Deep Learning}{May 2026 -}
+
     \resumeSubheading
-      {AI Intern}{Lemont, IL}
-      {Argonne National Laboratory - Data Science and Learning Division}{May 2025 - Aug 2025}
+      {Argonne National Laboratory}{Lemont, IL}
+      {Remote Research Intern, Data Science and Learning Division}{Aug 2025 - Dec 2025}
       \resumeItemListStart
-        \resumeItem{Created open/closed workload benchmarking suites in k6 and locust for multiple LLMs with tensor, pipeline, and data parallelism, collecting SLO (TTFT, TPOT, E2E Latency) attainment metrics using Prometheus}
-        \resumeItem{Visualized data using matplotlib, creating presentations and practicing effective technical communication}
-        \resumeItem{Automated LLM evaluation by designing Portable Batch System (PBS) job scripts and writing bash scripts to automate multi-node inference deployment over SSH using ray and pipeline parallelism }
+        \resumeItem{Deployed a highly-available distributed LLM serving system on A100 clusters, using heartbeat-based failure tolerance and LMCache for KV cache reuse}
+        \resumeItem{Built an L7 load balancer and auto-scaler for disaggregated serving, routing by prompt length and workload to maximize SLO attainment}
+      \resumeItemListEnd
+      \resumeSubheadingContinue
+        {Research Intern, Data Science and Learning Division}{May 2025 - Aug 2025}
+      \resumeItemListStart
+        \resumeItem{Built open/closed-loop LLM benchmarking suites in k6 and Locust across tensor, pipeline, and data parallelism, tracking TTFT, TPOT, and E2E latency with Prometheus; automated multi-node PBS/Ray deployments}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Controls Engineer}{Ithaca, NY}
-      {Cornell Autonomous Boat (AutoBoat)}{Nov 2024 - Present}
+      {Cornell Autonomous Boat (AutoBoat)}{Ithaca, NY}
+      {Perception Engineer}{Nov 2024 - Present}
       \resumeItemListStart
-        \resumeItem{Implemented several ROS2 Nodes integrating micro-controller serial data with artificial intelligence systems, working cross-functionally in a Continuous Integration environment and utilizing Agile methodologies}
-        \resumeItem{Utilized ROS tf2 library to apply both dynamic and static frame transforms to multiple sensor outputs}
-        \resumeItem{Integrated LiDAR and YOLOv8-based Computer Vision sensor fusion for obstacle detection and classification, implementing confidence scores and cross-sensor object matching to reduce the impact of noise}
+        \resumeItem{Built a C++ Eigen/PCL point cloud preprocessing pipeline in ROS2, using aligned memory layouts and precomputed distances to increase onboard processing from $\sim$2 Hz to 10 Hz on Jetson Orin}
+        \resumeItem{Fused LiDAR point clouds with YOLOv8 detections via tf2 frame transforms and temporal filtering to improve obstacle detection stability}
       \resumeItemListEnd
-
-    
-% -----------Multiple Positions Heading-----------
-%    \resumeSubSubheading
-%     {Software Engineer I}{Oct 2014 - Sep 2016}
-%     \resumeItemListStart
-%        \resumeItem{Apache Beam}
-%          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
-%     \resumeItemListEnd
-%    \resumeSubHeadingListEnd
-%-------------------------------------------
 
   \resumeSubHeadingListEnd
 
@@ -187,35 +182,33 @@ U.S. Citizen and Computer Science student at Cornell University with experience 
 \section{Projects}
     \resumeSubHeadingListStart
         \resumeProjectHeading
-                {\textbf{Concurrent Hash Table} $|$ \emph{C, RISC-V, pthreads}}{}
+            {\textbf{Concurrent Hash Table} $|$ \emph{C, RISC-V, pthreads}}{}
               \resumeItemListStart
-                \resumeItem{Implemented a thread-safe hash table supporting concurrent insert, lookup, and delete operations}
-                \resumeItem{Designed a custom spinlock using RISC-V LR/SC instructions, ensuring correctness under concurrent access}
-                \resumeItem{Extended spinlock to implement barrier waiting and reader-writer lock for various concurrency scenarios}
+                \resumeItem{Implemented a thread-safe hash table with concurrent insert, lookup, and delete; designed a custom spinlock using RISC-V LR/SC and extended it to barriers and reader-writer locks}
                 \resumeItemListEnd
         \resumeProjectHeading
-            {\textbf{Asphalt} $|$ \emph{Next.js, Flask, Google OR-Tools, OSRM}}{}
-          \resumeItemListStart
-            \resumeItem{Awarded Cornell Sustainability Project of the Year (2024-2025) }
-            \resumeItem{Built Flask-based REST API to format front-end data for Google OR-Tools route optimization}
-            \resumeItem{Integrated Next.js based front-end with Flask API to display optimized route data}
-            \resumeItem{Hosted a temporary OSRM server on an AWS EC2 instance to verify full integration}
-            \resumeItemListEnd
+            {\textbf{Genesis MUD Client} $|$ \emph{C++, Boost.Asio, multithreading}}{}
+              \resumeItemListStart
+                \resumeItem{Built Boost.Asio TCP transport on a dedicated I/O thread with async resolve/connect, a read loop, and a serialized write queue, posting cross-thread work via asio::post}
+                \resumeItem{Implemented a streaming Telnet/GMCP protocol pipeline and a mutex-backed I/O$\rightarrow$UI event bus; covered codecs, handshakes, and mock TCP peers with Google Test under CMake}
+                \resumeItemListEnd
+        % \resumeProjectHeading
+        %     {\textbf{Asphalt} $|$ \emph{Next.js, Flask, Google OR-Tools, OSRM}}{}
+        %   \resumeItemListStart
+        %     \resumeItem{Awarded Cornell Sustainability Project of the Year (2024--2025); built a Flask API and Next.js UI for Google OR-Tools route optimization with OSRM on AWS EC2}
+        %     \resumeItemListEnd
     \resumeSubHeadingListEnd
 
 
-
-%
-%-----------PROGRAMMING SKILLS-----------
-%-----------TECHNICAL SKILLS & AWARDS-----------
+%-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
     \small{
         \item{
-            \textbf{Programming:} Python, C, RISC-V Assembly, JavaScript, SQL, Java, OCaml, C++, Bash \\
-            \textbf{ML/AI:} vLLM, TensorFlow (Keras), YOLOv8, Google OR-Tools, PyTorch, LMCache \\
-            \textbf{Cloud \& HPC:} PBS (Portable Batch System) scripting, Distributed Systems, RDMA, Ray, Prometheus, AWS \\
-            \textbf{Tools \& Frameworks:} Flask, FastAPI, Next.js, MySQL, Pandas, NumPy, Matplotlib, CartoDB, OSRM,  k6, Locust, React, Git, Linux, ROS/ROS2, ROS tf2, Docker, REST-APIs, HTML, CSS
+            \textbf{Languages:} C++ (11, 17), Python, C, RISC-V Assembly, Bash, Java, SQL, OCaml, JavaScript \\
+            \textbf{ML/AI:} CUDA (Cublas, CuDNN, cuBLAS), PyTorch, TensorFlow/Keras, vLLM, LMCache, TensorRT \\
+            \textbf{Systems \& HPC:} Docker, RDMA, Tmux, PBS, Slurm, Ray, OpenMPI, Performance Profiling/Optimization \\
+            \textbf{Tooling:} Git, GoogleTest, Boost.Asio, Eigen, Docker, CMake, k6, Locust, NumPy, Pandas, Prometheus, GDB \\
         }
     }
 \end{itemize}
