@@ -118,7 +118,7 @@
 
 \begin{center}
     \textbf{\Huge \scshape Harry Yu} \\ \vspace{1pt}
-    \small Naperville, IL $|$ (210) 427-9014 $|$ \href{harry.2005.yu@gmail.com}{\underline{harry.2005.yu@gmail.com}} $|$ \href{https://github.com/HarryYuCS}{\underline{https://github.com/HarryYuCS}}
+    \small Naperville, IL $|$ (210) 427-9014 $|$ \href{mailto:hy645@cornell.edu}{\underline{hy645@cornell.edu}} $|$ \href{https://github.com/HarryYuCS}{\underline{github.com/HarryYuCS}} $|$ \href{https://www.linkedin.com/in/harry-yu-cs/}{\underline{linkedin.com/in/harry-yu-cs}}
 
 \end{center}
 
@@ -132,16 +132,16 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Cornell University}{Ithaca, NY}
-      {B.A. Computer Science}{GPA: 3.972, May 2028}
+      {B.A. Computer Science}{GPA: 3.922, May 2028}
       \resumeItemListStart
         \resumeItem{\textbf{Relevant Coursework:}
-         Robot Learning,
+         Systems Programming (C \& Assembly),
          Analysis of Algorithms, 
          Data Structures \& Algorithms,
-         Systems Programming (C \& Assembly),
          Machine Learning,
          Linear Algebra,
-         Functional Programming (OCaml)
+         Functional Programming (OCaml),
+         Robot Learning
          }
       \resumeItemListEnd
   \resumeSubHeadingListEnd
@@ -153,18 +153,22 @@
     \resumeSubheading
       {NVIDIA}{Santa Clara, CA}
       {Performance Engineering Intern, HPC and Deep Learning}{May 2026 -}
-
+      \resumeItemListStart
+        \resumeItem{Owned automation and container infrastructure for recurring HPC and deep learning performance baselines across multi-node Slurm and single-node (1--8 GPU) runs on heterogeneous x86/ARM CPU and multi-generation GPU platforms; brought up new working ARM containers and Slurm benchmarking scripts}
+        \resumeItem{Built a pre-flight config-check tool that flags multi-GPU interconnect and communication failures and CUDA/driver skew before job launch, replacing manual multi-machine triage and preventing skew-driven task invalidation}
+        \resumeItem{Extended the team-wide task solver that compiles constraints into an AST and drives an internal feasibility solver, pruning infeasible tasks from a combinatorically large job space}
+      \resumeItemListEnd
     \resumeSubheading
       {Argonne National Laboratory}{Lemont, IL}
       {Remote Research Intern, Data Science and Learning Division}{Aug 2025 - Dec 2025}
       \resumeItemListStart
-        \resumeItem{Deployed a highly-available distributed LLM serving system on A100 clusters, using heartbeat-based failure tolerance and LMCache for KV cache reuse}
-        \resumeItem{Built an L7 load balancer and auto-scaler for disaggregated serving, routing by prompt length and workload to maximize SLO attainment}
+        \resumeItem{Owned end-to-end deployment of a highly available distributed LLM serving system on up to 8-node A100 clusters for open-weight models (Llama, DeepSeek, Qwen), using heartbeat-based failover and LMCache for cross-node KV cache reuse to reduce recovery time for interrupted requests}
+        \resumeItem{Built an L7 load balancer and autoscaler for disaggregated prefill/decode serving, routing by prompt/output length and per-node SLO and scaling on TTFT or TPOT by stage}
       \resumeItemListEnd
       \resumeSubheadingContinue
         {Research Intern, Data Science and Learning Division}{May 2025 - Aug 2025}
       \resumeItemListStart
-        \resumeItem{Built open/closed-loop LLM benchmarking suites in k6 and Locust across tensor, pipeline, and data parallelism, tracking TTFT, TPOT, and E2E latency with Prometheus; automated multi-node PBS/Ray deployments}
+        \resumeItem{Built open-loop LLM benchmarking suites in k6 and Locust over 1--8 node runs, sweeping single-node TP/DP and multi-node PP/DP while tracking TTFT, TPOT, and E2E latency in Prometheus; automated multi-node PBS/Ray deployments later adopted by other researchers}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -172,7 +176,7 @@
       {Perception Engineer}{Nov 2024 - Present}
       \resumeItemListStart
         \resumeItem{Built a C++ Eigen/PCL point cloud preprocessing pipeline in ROS2, using aligned memory layouts and precomputed distances to increase onboard processing from $\sim$2 Hz to 10 Hz on Jetson Orin}
-        \resumeItem{Fused LiDAR point clouds with YOLOv8 detections via tf2 frame transforms and temporal filtering to improve obstacle detection stability}
+        \resumeItem{Introduced the team's first LiDAR--YOLOv8 fusion via tf2 transforms and decaying temporal buffers to validate new detections, replacing CV-only sensing and enabling the first reliable onboard obstacle/game-state estimates}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -182,15 +186,15 @@
 \section{Projects}
     \resumeSubHeadingListStart
         \resumeProjectHeading
+        {\textbf{Genesis MUD Client} $|$ \emph{C++, Boost.Asio, multithreading}}{}
+          \resumeItemListStart
+            \resumeItem{Built Boost.Asio TCP transport on a dedicated I/O thread with async resolve/connect, a read loop, and a serialized write queue, posting cross-thread work via asio::post}
+            \resumeItem{Implemented a streaming Telnet/GMCP protocol pipeline and a mutex-backed I/O$\rightarrow$UI event bus; covered codecs, handshakes, and mock TCP peers with Google Test under CMake}
+            \resumeItemListEnd
+        \resumeProjectHeading
             {\textbf{Concurrent Hash Table} $|$ \emph{C, RISC-V, pthreads}}{}
               \resumeItemListStart
                 \resumeItem{Implemented a thread-safe hash table with concurrent insert, lookup, and delete; designed a custom spinlock using RISC-V LR/SC and extended it to barriers and reader-writer locks}
-                \resumeItemListEnd
-        \resumeProjectHeading
-            {\textbf{Genesis MUD Client} $|$ \emph{C++, Boost.Asio, multithreading}}{}
-              \resumeItemListStart
-                \resumeItem{Built Boost.Asio TCP transport on a dedicated I/O thread with async resolve/connect, a read loop, and a serialized write queue, posting cross-thread work via asio::post}
-                \resumeItem{Implemented a streaming Telnet/GMCP protocol pipeline and a mutex-backed I/O$\rightarrow$UI event bus; covered codecs, handshakes, and mock TCP peers with Google Test under CMake}
                 \resumeItemListEnd
         % \resumeProjectHeading
         %     {\textbf{Asphalt} $|$ \emph{Next.js, Flask, Google OR-Tools, OSRM}}{}
@@ -205,9 +209,9 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
     \small{
         \item{
-            \textbf{Languages:} C++ (11, 17), Python, C, RISC-V Assembly, Bash, Java, SQL, OCaml, JavaScript \\
-            \textbf{ML/AI:} CUDA (Cublas, CuDNN, cuBLAS), PyTorch, TensorFlow/Keras, vLLM, LMCache, TensorRT \\
-            \textbf{Systems \& HPC:} Docker, RDMA, Tmux, PBS, Slurm, Ray, OpenMPI, Performance Profiling/Optimization \\
+            \textbf{Languages:} C++ (11, 17), Python, C, RISC-V Assembly, Bash, Java, SQL, OCaml \\
+            \textbf{ML/AI:} Infinistore, CUDA, PyTorch, vLLM, LMCache, TensorRT \\
+            \textbf{Systems \& HPC:} RDMA, PBS, Slurm, Ray, OpenMPI, Performance Profiling/Optimization \\
             \textbf{Tooling:} Git, GoogleTest, Boost.Asio, Eigen, Docker, CMake, k6, Locust, NumPy, Pandas, Prometheus, GDB \\
         }
     }
