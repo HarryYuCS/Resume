@@ -192,9 +192,10 @@
             \resumeItem{Implemented a streaming Telnet/GMCP protocol pipeline and a mutex-backed I/O$\rightarrow$UI event bus; covered codecs, handshakes, and mock TCP peers with Google Test under CMake}
             \resumeItemListEnd
         \resumeProjectHeading
-            {\textbf{Concurrent Hash Table} $|$ \emph{C, RISC-V, pthreads}}{}
+            {\textbf{Hierarchical Whack-a-Mole} $|$ \emph{Python, PyTorch, SAC, Gymnasium, MuJoCo}}{}
               \resumeItemListStart
-                \resumeItem{Implemented a thread-safe hash table with concurrent insert, lookup, and delete; designed a custom spinlock using RISC-V LR/SC and extended it to barriers and reader-writer locks}
+                \resumeItem{Built a Fetch-manipulator Gymnasium/MuJoCo environment and trained Soft Actor-Critic policies comparing hierarchical skill composition (pickup + hammer-use, stitched) against end-to-end control under identical dense reward shaping}
+                \resumeItem{Ran multi-seed evaluations tracking success rate, episode reward, and tip distance; trained and checkpointed subtask and end-to-end actors with Stable-Baselines3/PyTorch}
                 \resumeItemListEnd
         % \resumeProjectHeading
         %     {\textbf{Asphalt} $|$ \emph{Next.js, Flask, Google OR-Tools, OSRM}}{}
@@ -210,7 +211,7 @@
     \small{
         \item{
             \textbf{Languages:} C++ (11, 17), Python, C, RISC-V Assembly, Bash, Java, SQL, OCaml \\
-            \textbf{ML/AI:} Infinistore, CUDA, PyTorch, vLLM, LMCache, TensorRT \\
+            \textbf{ML/AI:} PyTorch, Soft Actor-Critic (SAC), Gymnasium, MuJoCo, CUDA, vLLM, LMCache, TensorRT, Infinistore \\
             \textbf{Systems \& HPC:} RDMA, PBS, Slurm, Ray, OpenMPI, Performance Profiling/Optimization \\
             \textbf{Tooling:} Git, GoogleTest, Boost.Asio, Eigen, Docker, CMake, k6, Locust, NumPy, Pandas, Prometheus, GDB \\
         }
