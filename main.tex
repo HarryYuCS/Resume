@@ -156,26 +156,26 @@
       \resumeItemListStart
         \resumeItem{Owned automation and container infrastructure for recurring HPC and deep learning performance baselines across multi-node Slurm and single-node (1--8 GPU) runs on heterogeneous x86/ARM CPU and multi-generation GPU platforms; brought up new working ARM containers and Slurm benchmarking scripts}
         \resumeItem{Built a pre-flight config-check tool that flags multi-GPU interconnect and communication failures and CUDA/driver skew before job launch, replacing manual multi-machine triage and preventing skew-driven task invalidation}
-        \resumeItem{Extended the team-wide task solver that compiles constraints into an AST and drives an internal feasibility solver, pruning infeasible tasks from a combinatorically large job space}
+        \resumeItem{Extended team constraint-based task scheduler (AST + feasibility solver) to prune infeasible benchmark configs, reducing wasted GPU runs from a combinatorially large job space}
       \resumeItemListEnd
     \resumeSubheading
       {Argonne National Laboratory}{Lemont, IL}
       {Remote Research Intern, Data Science and Learning Division}{Aug 2025 - Dec 2025}
       \resumeItemListStart
-        \resumeItem{Owned end-to-end deployment of a highly available distributed LLM serving system on up to 8-node A100 clusters for open-weight models (Llama, DeepSeek, Qwen), using heartbeat-based failover and LMCache for cross-node KV cache reuse to reduce recovery time for interrupted requests}
-        \resumeItem{Built an L7 load balancer and autoscaler for disaggregated prefill/decode serving, routing by prompt/output length and per-node SLO and scaling on TTFT or TPOT by stage}
+        \resumeItem{Deployed fault-tolerant 8-node LLM serving with vLLM on A100 clusters (Llama, DeepSeek, Qwen); heartbeat failover and LMCache cross-node KV reuse cut recovery time after node failures}
+        \resumeItem{Built L7 load balancer and autoscaler for disaggregated prefill/decode serving, routing by prompt/output length and scaling on TTFT/TPOT to meet per-node SLOs}
       \resumeItemListEnd
       \resumeSubheadingContinue
         {Research Intern, Data Science and Learning Division}{May 2025 - Aug 2025}
       \resumeItemListStart
-        \resumeItem{Built open-loop LLM benchmarking suites in k6 and Locust over 1--8 node runs, sweeping single-node TP/DP and multi-node PP/DP while tracking TTFT, TPOT, and E2E latency in Prometheus; automated multi-node PBS/Ray deployments later adopted by other researchers}
+        \resumeItem{Built open-loop LLM benchmarking suites in k6 and Locust, later adopted by other researchers; automated PBS/Ray multi-node deployments and swept tensor/data/pipeline parallelism (TP/DP/PP) while tracking TTFT/TPOT/E2E latency in Prometheus}
       \resumeItemListEnd
 
     \resumeSubheading
       {Cornell Autonomous Boat (AutoBoat)}{Ithaca, NY}
       {Perception Engineer}{Nov 2024 - Present}
       \resumeItemListStart
-        \resumeItem{Built a C++ Eigen/PCL point cloud preprocessing pipeline in ROS2, using aligned memory layouts and precomputed distances to increase onboard processing from $\sim$2 Hz to 10 Hz on Jetson Orin}
+        \resumeItem{Increased onboard LiDAR processing from $\sim$2 Hz to 10 Hz on Jetson Orin via optimized C++/Eigen/PCL point cloud pipeline in ROS2}
         \resumeItem{Introduced the team's first LiDAR--YOLOv8 fusion via tf2 transforms and decaying temporal buffers to validate new detections, replacing CV-only sensing and enabling the first reliable onboard obstacle/game-state estimates}
       \resumeItemListEnd
 
@@ -186,16 +186,16 @@
 \section{Projects}
     \resumeSubHeadingListStart
         \resumeProjectHeading
-        {\textbf{Genesis MUD Client} $|$ \emph{C++, Boost.Asio, multithreading}}{}
+        {\textbf{Genesis MUD Client} $|$ \emph{C++, Boost.Asio, multithreading} $|$ \href{https://github.com/HarryYuCS/GenesisMudCpp}{\underline{GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{Built Boost.Asio TCP transport on a dedicated I/O thread with async resolve/connect, a read loop, and a serialized write queue, posting cross-thread work via asio::post}
-            \resumeItem{Implemented a streaming Telnet/GMCP protocol pipeline and a mutex-backed I/O$\rightarrow$UI event bus; covered codecs, handshakes, and mock TCP peers with Google Test under CMake}
+            \resumeItem{Built responsive multiplayer game client handling real-time Telnet/GMCP traffic without blocking UI; Boost.Asio TCP on dedicated I/O thread with async resolve/connect and serialized write queue}
+            \resumeItem{Implemented streaming Telnet/GMCP codecs and mutex-backed I/O$\rightarrow$UI event bus; covered handshakes and mock TCP peers with Google Test under CMake}
             \resumeItemListEnd
         \resumeProjectHeading
-            {\textbf{Hierarchical Whack-a-Mole} $|$ \emph{Python, PyTorch, SAC, Gymnasium, MuJoCo}}{}
+            {\textbf{Hierarchical Whack-a-Mole} $|$ \emph{Python, PyTorch, SAC, Gymnasium, MuJoCo} $|$ \href{https://github.com/HarryYuCS/Hierarchical-Learning---WhackAMole}{\underline{GitHub}}}{}
               \resumeItemListStart
-                \resumeItem{Built a Fetch-manipulator Gymnasium/MuJoCo environment and trained Soft Actor-Critic policies comparing hierarchical skill composition (pickup + hammer-use, stitched) against end-to-end control under identical dense reward shaping}
-                \resumeItem{Ran multi-seed evaluations tracking success rate, episode reward, and tip distance; trained and checkpointed subtask and end-to-end actors with Stable-Baselines3/PyTorch}
+                \resumeItem{Robot Learning project: trained Fetch manipulator in Gymnasium/MuJoCo with SAC (Stable-Baselines3/PyTorch), comparing hierarchical skill composition (pickup + hammer-use) vs.\ end-to-end control}
+                \resumeItem{Built sim, training, and multi-seed evaluation pipeline under identical dense rewards; tracked success rate and episode reward across seeded rollouts}
                 \resumeItemListEnd
         % \resumeProjectHeading
         %     {\textbf{Asphalt} $|$ \emph{Next.js, Flask, Google OR-Tools, OSRM}}{}
@@ -211,7 +211,7 @@
     \small{
         \item{
             \textbf{Languages:} C++ (11, 17), Python, C, RISC-V Assembly, Bash, Java, SQL, OCaml \\
-            \textbf{ML/AI:} PyTorch, Soft Actor-Critic (SAC), Gymnasium, MuJoCo, CUDA, vLLM, LMCache, TensorRT, Infinistore \\
+            \textbf{ML/AI:} PyTorch, Reinforcement Learning (SAC), Gymnasium, MuJoCo, CUDA, vLLM, LMCache, TensorRT \\
             \textbf{Systems \& HPC:} RDMA, PBS, Slurm, Ray, OpenMPI, Performance Profiling/Optimization \\
             \textbf{Tooling:} Git, GoogleTest, Boost.Asio, Eigen, Docker, CMake, k6, Locust, NumPy, Pandas, Prometheus, GDB \\
         }
